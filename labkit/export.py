@@ -30,7 +30,7 @@ def merge(adapter_dir: str, out_dir: str, model_id: str = "Qwen/Qwen3-0.6B") -> 
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16)
+    base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float16, use_kernels=False)
     model = PeftModel.from_pretrained(base, str(ROOT / adapter_dir)).merge_and_unload()
     out = ROOT / out_dir
     model.save_pretrained(out, safe_serialization=True)
